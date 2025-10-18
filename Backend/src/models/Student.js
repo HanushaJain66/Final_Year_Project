@@ -26,8 +26,7 @@ const StudentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// Only add non-unique indexes explicitly
 StudentSchema.index({ name: 1 });
-StudentSchema.index({ admissionNumber: 1 }, { unique: true });
-StudentSchema.index({ email: 1 }, { unique: true });
 
 module.exports = mongoose.model('Student', StudentSchema);

@@ -8,7 +8,9 @@ const PORT = process.env.PORT || 4000;
 
 (async () => {
   try {
-    await connectDB("mongodb://localhost:27017/fyp_backend");
+  // Use IPv4 loopback to avoid systems where 'localhost' resolves to ::1 (IPv6)
+  // which can cause ECONNREFUSED if mongod listens only on 127.0.0.1.
+  await connectDB("mongodb://127.0.0.1:27017/fyp_backend");
     const server = http.createServer(app);
     server.listen(PORT, () => {
       console.log(`Server listening on http://localhost:${PORT}`);

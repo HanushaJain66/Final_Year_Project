@@ -9,9 +9,265 @@ h1,h2{margin:0 0 12px}
 .btnRow{display:flex;gap:12px;margin-top:16px}
 button{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
 button:disabled{opacity:0.6;cursor:not-allowed}
+button.loading{background:#6b7280}
 .formGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .formGrid label{display:flex;flex-direction:column;font-size:13px}
 input{padding:8px;border:1px solid #ddd;border-radius:6px}
 .videoWrap{margin-top:12px;border-radius:8px;overflow:hidden;border:1px solid #e2e8f0}
 .video{width:100%;height:360px;object-fit:cover;background:#000}
 .status{min-height:22px;margin-top:8px;color:#333}
+
+/* Verification result styles */
+.verification-result{
+  margin-top:20px;
+  padding:16px;
+  border-radius:8px;
+  border:2px solid;
+}
+.verification-result.success{
+  background:#f0fdf4;
+  border-color:#22c55e;
+  color:#166534;
+}
+.verification-result.failure{
+  background:#fef2f2;
+  border-color:#ef4444;
+  color:#991b1b;
+}
+.verification-result h3{
+  margin:0 0 12px;
+  font-size:18px;
+}
+.verification-result p{
+  margin:6px 0;
+  font-size:14px;
+}
+.verification-result strong{
+  font-weight:600;
+}
+.redirect-message{
+  font-style:italic;
+  color:#059669;
+  font-weight:500;
+}
+
+/* Attendance Success Page Styles */
+.attendance-success{
+  text-align:center;
+}
+.success-icon{
+  font-size:4rem;
+  margin-bottom:16px;
+}
+.attendance-success h1{
+  color:#059669;
+  margin-bottom:24px;
+}
+.student-info, .verification-details{
+  background:#f8fafc;
+  border-radius:8px;
+  padding:20px;
+  margin:20px 0;
+  text-align:left;
+}
+.student-info h2, .verification-details h3{
+  margin:0 0 16px;
+  color:#1f2937;
+  text-align:center;
+}
+.info-grid, .details-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  gap:12px;
+}
+.info-item, .detail-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 0;
+  border-bottom:1px solid #e5e7eb;
+}
+.info-item:last-child, .detail-item:last-child{
+  border-bottom:none;
+}
+.info-item .label, .detail-item .label{
+  font-weight:600;
+  color:#374151;
+}
+.info-item .value, .detail-item .value{
+  color:#6b7280;
+  font-weight:500;
+}
+.attendance-status{
+  margin:24px 0;
+}
+.status-badge{
+  display:inline-block;
+  padding:12px 24px;
+  border-radius:25px;
+  font-weight:600;
+  font-size:16px;
+  margin-bottom:12px;
+}
+.status-badge.success{
+  background:#dcfce7;
+  color:#166534;
+  border:2px solid #22c55e;
+}
+.status-text{
+  letter-spacing:1px;
+}
+.status-message{
+  color:#6b7280;
+  font-size:16px;
+  margin:0;
+}
+button.secondary{
+  background:#6b7280;
+}
+button.secondary:hover{
+  background:#4b5563;
+}
+button.primary{
+  background:var(--accent);
+}
+button.primary:hover{
+  background:#1d4ed8;
+}
+
+/* Form Validation Styles */
+.form-field{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.form-field label{
+  font-size:13px;
+  font-weight:600;
+  color:#374151;
+}
+.form-field input{
+  padding:8px;
+  border:1px solid #d1d5db;
+  border-radius:6px;
+  font-size:14px;
+  transition:border-color 0.2s;
+}
+.form-field input:focus{
+  outline:none;
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+.form-field input.error{
+  border-color:#ef4444;
+  box-shadow:0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+.error-message{
+  color:#ef4444;
+  font-size:12px;
+  font-weight:500;
+}
+.form-note{
+  margin-top:12px;
+  font-size:12px;
+  color:#6b7280;
+  text-align:center;
+}
+
+/* Status and Error Styles */
+.status.error{
+  color:#ef4444;
+  font-weight:500;
+}
+.error-box{
+  background:#fef2f2;
+  border:1px solid #fecaca;
+  border-radius:8px;
+  padding:12px;
+  margin:12px 0;
+}
+.error-box p{
+  margin:0 0 8px;
+  color:#991b1b;
+  font-size:14px;
+}
+.error-box button{
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:6px 12px;
+  border-radius:4px;
+  font-size:12px;
+  cursor:pointer;
+}
+
+/* Student Info Preview */
+.student-info-preview{
+  background:#f0f9ff;
+  border:1px solid #bae6fd;
+  border-radius:8px;
+  padding:16px;
+  margin-bottom:16px;
+}
+.student-info-preview h3{
+  margin:0 0 8px;
+  color:#0369a1;
+  font-size:16px;
+}
+.student-info-preview p{
+  margin:4px 0;
+  font-size:14px;
+  color:#0c4a6e;
+}
+
+/* Face Detection Indicator */
+.face-detected-indicator{
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:#22c55e;
+  color:white;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+  z-index:10;
+}
+.camera-off-indicator{
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:#6b7280;
+  color:white;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+  z-index:10;
+}
+.videoWrap{
+  position:relative;
+}
+
+/* Instructions */
+.instructions{
+  margin-top:20px;
+  padding:16px;
+  background:#f8fafc;
+  border-radius:8px;
+  border:1px solid #e2e8f0;
+}
+.instructions h4{
+  margin:0 0 8px;
+  color:#374151;
+  font-size:14px;
+}
+.instructions ul{
+  margin:0;
+  padding-left:16px;
+  color:#6b7280;
+  font-size:13px;
+}
+.instructions li{
+  margin:4px 0;
+}
