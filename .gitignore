@@ -1,0 +1,19 @@
+# Node modules - ignore any node_modules folder in the repo
+node_modules/
+**/node_modules/
+
+# dotenv environment files
+.env
+
+# OS files
+.DS_Store
+
+# Editor directories
+.vscode/
+
+# Build output
+dist/
+build/
+
+# Optional: ignore lockfiles if you don't want them in the repo
+# package-lock.json
