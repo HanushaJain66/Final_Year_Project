@@ -89,7 +89,7 @@ export default function Verify() {
       const formData = new FormData()
       formData.append('image', blob)
 
-      const embeddingResponse = await fetch('http://localhost:5000/generate-embedding', {
+      const embeddingResponse = await fetch('http://localhost:5000/generate-embedding-with-liveness', {
         method: 'POST',
         body: formData
       })
@@ -97,11 +97,15 @@ export default function Verify() {
       const embeddingResult = await embeddingResponse.json()
 
       if (!embeddingResult.success) {
+        if (embeddingResult.liveness) {
+          setStatus('❌ ' + embeddingResult.liveness.message || 'Liveness check failed - Please use a real face')
+          throw new Error(embeddingResult.liveness.message || 'Liveness check failed - Please use a real face');
+        }
         throw new Error(embeddingResult.error || 'Failed to generate face embeddings')
       }
 
       setFaceDetected(true)
-      setStatus('Face detected! Processing verification...')
+      setStatus('Face verified as real! Processing verification...')
 
       // Get all registered students with their embeddings
       const studentsRes = await fetch('http://localhost:4000/api/students?includeEmbeddings=true')
@@ -117,16 +121,27 @@ export default function Verify() {
 
       for (const student of students) {
         try {
+          // Convert the current image to base64 for liveness check
+          const imageBase64 = canvasRef.current.toDataURL('image/jpeg').split(',')[1];
+          
           const verifyResult = await fetch('http://localhost:5000/verify-face-embeddings', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               embedding1: embeddingResult.embedding,
-              embedding2: student.embeddings
+              embedding2: student.embeddings,
+              image: imageBase64
             })
           })
 
           const comparison = await verifyResult.json()
+          
+          if (!comparison.success) {
+            if (comparison.liveness && !comparison.liveness.is_real) {
+              setStatus('❌ ' + comparison.liveness.message || 'Liveness check failed - Please use a real face')
+              throw new Error(comparison.liveness.message || 'Liveness check failed - Please use a real face');
+            }
+          }
 
           if (comparison.success && comparison.similarity > highestSimilarity) {
             highestSimilarity = comparison.similarity
@@ -134,7 +149,8 @@ export default function Verify() {
               student,
               similarity: comparison.similarity,
               threshold: comparison.threshold,
-              match: comparison.match
+              match: comparison.match,
+              liveness: comparison.liveness
             }
           }
         } catch (error) {

@@ -7,15 +7,10 @@ const imageSchema = Joi.object({
 }).optional();
 
 const base = {
-  name: Joi.string().required(),
-  email: Joi.string().email().required(),
-  admissionNumber: Joi.string()
-    .pattern(/^U\d{2}CS\d{3}$/)
-    .required()
-    .messages({
-      'string.pattern.base': 'Admission number must be in format UXXCSXXX where X are numbers (e.g., U21CS045)'
-    }),
-  semester: Joi.number().integer().min(1).max(12).required(),
+  name: Joi.string().optional(),
+  email: Joi.string().optional(),
+  admissionNumber: Joi.string().optional(),
+  semester: Joi.number().optional(),
   department: Joi.string().optional(),
   image: imageSchema,
   embeddings: Joi.array().items(Joi.number()).optional(),
@@ -24,24 +19,16 @@ const base = {
 
 const createStudentSchema = Joi.object(base);
 
-// Schema for face-only registration: allow embeddings (required) and optional image/metadata
+// Schema for face-only registration with minimal validation
 const createStudentFaceSchema = Joi.object({
-  embeddings: Joi.array().items(Joi.number().precision(6)).length(128).required().messages({
-    'array.length': 'Embeddings must be exactly 128 numbers',
-    'number.precision': 'Embedding values must have maximum 6 decimal places'
-  }),
+  embeddings: Joi.array().items(Joi.number()).optional(),
   image: imageSchema,
-  metadata: Joi.object().pattern(/.*/, Joi.string().max(500)).optional().messages({
-    'object.pattern': 'Metadata values must be strings with maximum 500 characters'
-  }),
+  metadata: Joi.object().optional()
 });
 
-// Schema for face verification
+// Schema for face verification with minimal validation
 const verifyFaceSchema = Joi.object({
-  embeddings: Joi.array().items(Joi.number().precision(6)).length(128).required().messages({
-    'array.length': 'Embeddings must be exactly 128 numbers',
-    'number.precision': 'Embedding values must have maximum 6 decimal places'
-  }),
+  embeddings: Joi.array().items(Joi.number()).optional()
 });
 
 const updateStudentSchema = Joi.object({

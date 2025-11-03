@@ -42,11 +42,17 @@ export const faceService = {
       body: formData
     });
     
+    const result = await response.json();
+    
     if (!response.ok) {
-      throw new Error('Face verification failed');
+      // Check if this is a liveness detection failure
+      if (result.liveness && !result.liveness.is_real) {
+        throw new Error('Liveness check failed - Please use a real face');
+      }
+      throw new Error(result.error || 'Face verification failed');
     }
     
-    return response.json();
+    return result;
   },
   
   async verifyFaceEmbeddings(embedding1, embedding2) {
@@ -61,11 +67,16 @@ export const faceService = {
       })
     });
     
+    const result = await response.json();
     if (!response.ok) {
+      // Check if this is a validation error from the backend
+      if (result.message) {
+        throw new Error(result.message);
+      }
       throw new Error('Face verification failed');
     }
     
-    return response.json();
+    return result;
   },
 
   async registerStudent(studentData, imageBlob) {

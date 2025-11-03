@@ -39,9 +39,9 @@ async function verifyFace(req, res) {
   try {
     const { embeddings } = req.body;
     
-    if (!embeddings || !Array.isArray(embeddings) || embeddings.length !== 128) {
+    if (!embeddings) {
       return res.status(400).json({ 
-        message: 'Invalid embeddings. Must be an array of 128 numbers.' 
+        message: 'Embeddings are required' 
       });
     }
 

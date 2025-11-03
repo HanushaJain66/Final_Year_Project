@@ -3,6 +3,7 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import numpy as np
 import cv2
+import base64
 from mtcnn import MTCNN
 from keras_facenet import FaceNet
 from scipy.spatial.distance import cosine
@@ -80,9 +81,25 @@ def verify_face():
         # Convert stored embedding from string to numpy array
         stored_embedding = np.array(eval(stored_embedding))
         
-        # Generate embedding for the uploaded image
+        # Read the image
         nparr = np.frombuffer(file.read(), np.uint8)
         image = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+        
+        # First check liveness
+        if liveness_detector is not None:
+            liveness_result = liveness_detector.detect_liveness(image)
+            
+            if not liveness_result['is_real']:
+                return jsonify({
+                    'success': False,
+                    'error': 'Liveness check failed - Please use a real face',
+                    'liveness': liveness_result
+                }), 400
+        else:
+            liveness_result = None
+            print("[WARNING] Liveness detector not available, skipping check")
+        
+        # If liveness check passed, proceed with face verification
         new_embedding = generate_embedding(image)
         
         # Calculate similarity (1 - cosine distance)
@@ -91,13 +108,18 @@ def verify_face():
         # Compare with threshold
         is_match = similarity >= SIMILARITY_THRESHOLD
         
-        return jsonify({
+        response = {
             'success': True,
             'match': bool(is_match),
             'similarity': float(similarity),
             'threshold': SIMILARITY_THRESHOLD,
             'new_embedding': new_embedding.tolist()
-        })
+        }
+        
+        if liveness_result:
+            response['liveness'] = liveness_result
+            
+        return jsonify(response)
         
     except Exception as e:
         return jsonify({
@@ -109,11 +131,30 @@ def verify_face():
 def verify_face_embeddings():
     try:
         data = request.json
-        if not data or 'embedding1' not in data or 'embedding2' not in data:
+        if not data or 'embedding1' not in data or 'embedding2' not in data or 'image' not in data:
             return jsonify({
                 'success': False,
-                'error': 'Both embeddings are required'
+                'error': 'Both embeddings and current image are required'
             }), 400
+            
+        # First check liveness with current image
+        if liveness_detector is not None:
+            # Decode base64 image
+            image_data = data['image']
+            nparr = np.frombuffer(base64.b64decode(image_data), np.uint8)
+            image = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+            
+            liveness_result = liveness_detector.detect_liveness(image)
+            
+            if not liveness_result['is_real']:
+                return jsonify({
+                    'success': False,
+                    'error': 'Liveness check failed - Please use a real face',
+                    'liveness': liveness_result
+                }), 400
+        else:
+            liveness_result = None
+            print("[WARNING] Liveness detector not available, skipping check")
             
         # Convert embeddings to numpy arrays
         embedding1 = np.array(data['embedding1'])
@@ -125,12 +166,17 @@ def verify_face_embeddings():
         # Compare with threshold
         is_match = similarity >= SIMILARITY_THRESHOLD
         
-        return jsonify({
+        response = {
             'success': True,
             'match': bool(is_match),
             'similarity': float(similarity),
             'threshold': SIMILARITY_THRESHOLD
-        })
+        }
+        
+        if liveness_result:
+            response['liveness'] = liveness_result
+            
+        return jsonify(response)
         
     except Exception as e:
         return jsonify({
