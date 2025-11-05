@@ -40,9 +40,38 @@ input.error, select.error{
   margin-top:16px;
   text-align:center;
 }
-.videoWrap{margin-top:12px;border-radius:8px;overflow:hidden;border:1px solid #e2e8f0}
-.video{width:100%;height:360px;object-fit:cover;background:#000}
-.status{min-height:22px;margin-top:8px;color:#333}
+.videoWrap{
+  margin-top:12px;
+  border-radius:12px;
+  overflow:hidden;
+  border:2px solid #e2e8f0;
+  box-shadow:0 4px 12px rgba(0,0,0,0.05);
+  background:#000;
+  position:relative;
+  transition:all 0.3s ease;
+}
+.videoWrap:hover {
+  box-shadow:0 6px 16px rgba(0,0,0,0.1);
+  transform:translateY(-2px);
+}
+.video{
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  background:#000;
+  transition:all 0.3s ease;
+}
+.status{
+  min-height:24px;
+  margin-top:12px;
+  color:#374151;
+  font-size:0.95rem;
+  font-weight:500;
+  text-align:center;
+  padding:4px 8px;
+  border-radius:6px;
+  transition:all 0.3s ease;
+}
 
 /* Verification result styles */
 .verification-result{
@@ -230,47 +259,88 @@ button.primary:hover{
 
 /* Student Info Preview */
 .student-info-preview{
-  background:#f0f9ff;
+  background:linear-gradient(to right, #f0f9ff, #e0f2fe);
   border:1px solid #bae6fd;
-  border-radius:8px;
-  padding:16px;
-  margin-bottom:16px;
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:24px;
+  box-shadow:0 2px 8px rgba(7, 89, 133, 0.05);
 }
 .student-info-preview h3{
-  margin:0 0 8px;
+  margin:0 0 12px;
   color:#0369a1;
-  font-size:16px;
+  font-size:17px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.student-info-preview h3::before {
+  content:"👤";
+  font-size:20px;
 }
 .student-info-preview p{
-  margin:4px 0;
+  margin:8px 0;
   font-size:14px;
   color:#0c4a6e;
+  display:flex;
+  justify-content:space-between;
+  padding:4px 0;
+  border-bottom:1px solid rgba(186, 230, 253, 0.4);
+}
+.student-info-preview p:last-child {
+  border-bottom:none;
+}
+.student-info-preview p strong {
+  color:#0284c7;
+  font-weight:500;
 }
 
 /* Face Detection Indicator */
 .face-detected-indicator{
   position:absolute;
-  top:12px;
-  right:12px;
-  background:#22c55e;
+  top:16px;
+  right:16px;
+  background:rgba(34, 197, 94, 0.9);
   color:white;
-  padding:6px 12px;
-  border-radius:20px;
-  font-size:12px;
+  padding:8px 16px;
+  border-radius:24px;
+  font-size:13px;
   font-weight:600;
   z-index:10;
+  backdrop-filter:blur(4px);
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  animation:fadeIn 0.3s ease-out;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.face-detected-indicator::before {
+  content:"✓";
+  font-size:14px;
+  font-weight:bold;
 }
 .camera-off-indicator{
   position:absolute;
-  top:12px;
-  right:12px;
-  background:#6b7280;
+  top:16px;
+  right:16px;
+  background:rgba(107, 114, 128, 0.9);
   color:white;
-  padding:6px 12px;
-  border-radius:20px;
-  font-size:12px;
+  padding:8px 16px;
+  border-radius:24px;
+  font-size:13px;
   font-weight:600;
   z-index:10;
+  backdrop-filter:blur(4px);
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  animation:fadeIn 0.3s ease-out;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(-10px); }
+  to { opacity:1; transform:translateY(0); }
 }
 .videoWrap{
   position:relative;
@@ -278,23 +348,38 @@ button.primary:hover{
 
 /* Instructions */
 .instructions{
-  margin-top:20px;
-  padding:16px;
+  margin-top:24px;
+  padding:20px;
   background:#f8fafc;
-  border-radius:8px;
+  border-radius:12px;
   border:1px solid #e2e8f0;
+  box-shadow:0 2px 8px rgba(0,0,0,0.03);
 }
 .instructions h4{
-  margin:0 0 8px;
+  margin:0 0 12px;
   color:#374151;
-  font-size:14px;
+  font-size:15px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.instructions h4::before {
+  content:"💡";
+  font-size:18px;
 }
 .instructions ul{
   margin:0;
-  padding-left:16px;
+  padding-left:20px;
   color:#6b7280;
-  font-size:13px;
+  font-size:14px;
 }
 .instructions li{
-  margin:4px 0;
+  margin:8px 0;
+  padding-left:4px;
+  position:relative;
+}
+.instructions li::marker {
+  color:#3b82f6;
+  font-size:1.1em;
 }
